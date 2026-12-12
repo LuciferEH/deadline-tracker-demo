@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onward — Deadline Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Onward home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>ONWARD</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="deadlines">
+          <svg viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M3 9h18"/><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+          <span>Deadlines</span>
+          <b class="nav-count" id="deadlineCount">0</b>
+        </button>
+        <button class="nav-item" data-view="completed">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span>Completed</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>My lists</span>
+          <button class="icon-button small" id="addListButton" title="Add list" aria-label="Add list">+</button>
+        </div>
+        <div class="list-nav" id="listNav"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="profile-button">
+          <span class="avatar">AM</span>
+          <span class="profile-copy">
+            <strong>Alex Morgan</strong>
+            <small>Personal workspace</small>
+          </span>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="greeting">Good morning</p>
+          <h1 id="pageTitle">My deadlines</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search deadlines" aria-label="Search deadlines" />
+            <kbd>⌘ K</kbd>
+          </div>
+          <button class="primary-button" id="addDeadlineButton">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add deadline</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Deadline overview">
+        <article class="stat-card urgent">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">Due soon</span>
+            <strong id="dueSoonCount">0</strong>
+            <small>next 7 days</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M3 9h18"/><rect x="3" y="4" width="18" height="17" rx="3"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">This month</span>
+            <strong id="monthCount">0</strong>
+            <small id="monthLabel">deadlines</small>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">Completed</span>
+            <strong id="completedCount">0</strong>
+            <small id="completionLabel">this month</small>
+          </div>
+        </article>
+      </section>
+
+      <section class="deadline-section">
+        <div class="section-toolbar">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all">All <span id="allCount">0</span></button>
+            <button class="filter-tab" data-filter="overdue">Overdue <span id="overdueCount">0</span></button>
+            <button class="filter-tab" data-filter="today">Today <span id="todayCount">0</span></button>
+          </div>
+          <button class="sort-button" id="sortButton">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            <span>Due date</span>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </div>
+
+        <div class="deadline-list" id="deadlineList"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M3 9h18"/><rect x="3" y="4" width="18" height="17" rx="3"/><path d="m8 15 2.5 2.5L16 12"/></svg>
+          </div>
+          <h3>No deadlines found</h3>
+          <p>Try another filter or add a new deadline.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="deadline-modal" id="deadlineModal">
+    <form method="dialog" id="deadlineForm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">New deadline</p>
+          <h2>Add a deadline</h2>
+        </div>
+        <button type="button" class="icon-button" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="full-field">
+          <span>Title</span>
+          <input name="title" type="text" placeholder="What needs to be done?" required />
+        </label>
+        <label>
+          <span>Due date</span>
+          <input name="date" type="date" required />
+        </label>
+        <label>
+          <span>Time</span>
+          <input name="time" type="time" value="09:00" />
+        </label>
+        <label>
+          <span>List</span>
+          <select name="list" id="listSelect"></select>
+        </label>
+        <label>
+          <span>Priority</span>
+          <select name="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="full-field">
+          <span>Notes <small>optional</small></span>
+          <textarea name="notes" rows="3" placeholder="Add context or a short note"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary-button">Add deadline</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
