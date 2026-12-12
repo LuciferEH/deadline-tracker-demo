@@ -1,4 +1,5 @@
 const STORAGE_KEY = "onward-deadlines-v1";
+const THEME_KEY = "onward-theme";
 
 const lists = [
   { id: "work", name: "Work", color: "#6f82d9" },
@@ -313,6 +314,29 @@ document.addEventListener("keydown", event => {
 });
 
 document.querySelector("#addListButton").addEventListener("click", () => showToast("Lists are ready to organize your deadlines"));
+
+const themeToggle = document.querySelector("#themeToggle");
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.setAttribute("aria-label", "Switch to light mode");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    themeToggle.setAttribute("aria-label", "Switch to dark mode");
+  }
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY);
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem(THEME_KEY, nextTheme);
+  showToast(`${nextTheme === "dark" ? "Dark" : "Light"} mode enabled`);
+});
 
 const hour = new Date().getHours();
 document.querySelector("#greeting").textContent =
